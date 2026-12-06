@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="동물을 모아 자동 전투를 펼치는 독립 오토배틀러">
+<meta name="theme-color" content="#183d49">
+<title>숲속 전술단</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="board.css">
+</head>
+<body>
+<main id="app" aria-label="숲속 전술단">
+<div id="screen" class="screen">
+  <div class="scenery" aria-hidden="true"><div class="ridge one"></div><div class="ridge two"></div><div class="grove"></div><div class="lane upper"></div><div class="lane lower"></div></div>
+  <header id="hud" aria-label="게임 현황"></header>
+  <div id="scene"></div>
+  <p id="notice" aria-live="polite"></p>
+</div>
+<div class="under"><button id="rotate" class="linklike">가로 전체 화면</button></div>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title"><div id="dialog-body"></div><form method="dialog" class="dismiss"><button aria-label="닫기">×</button></form></dialog>
+<script type="module" src="game.mjs"></script>
+</body></html>

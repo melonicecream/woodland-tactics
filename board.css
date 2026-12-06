@@ -1,0 +1,186 @@
+:root {
+  --cream: #f6ebd2;
+  --ink: #232d29;
+  --muted: #514d3d;
+  --pine: #253f36;
+  --gold: #ffc86c;
+}
+
+#app { min-width: 0; }
+body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.screen.shop { aspect-ratio: auto; color: var(--ink); }
+.screen.shop .scenery { filter: saturate(.72) brightness(.66); }
+.shop #hud { inset: auto; position: relative; padding: 1.8cqw 2.15cqw 1.3cqw; }
+.shop .meter, .shop .tool, .combat .tool {
+  min-height: 44px;
+  border: 1px solid #d8c397;
+  border-radius: 8px;
+  background: var(--cream);
+  box-shadow: 0 2px #182923;
+  font-size: clamp(14px, 1.8cqw, 22px);
+}
+
+.shop .tool, .combat .tool { width: 44px; min-width: 44px; }
+.shop .tool .hud-pixel, .combat .tool .hud-pixel { width: 23px; height: 23px; }
+
+.shop-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.3fr) minmax(215px, 1fr);
+  gap: 1.15cqw;
+  padding: 0 2.15cqw 2cqw;
+}
+
+.shop-board, .field-notes { min-width: 0; display: grid; gap: 1.15cqw; align-content: start; }
+.board-row, .shop .cardtip, .tactic-panel, .shop .offer-choice {
+  border: 1px solid #bea978;
+  border-radius: 12px;
+  padding: max(9px, 1.02cqw);
+  background: var(--cream);
+  box-shadow: 0 3px #172923;
+}
+
+.board-row header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.board-row h2, .tactic-panel h2, .shop .cardtip h3, .shop .offer-choice h3 {
+  color: var(--pine);
+  font-size: clamp(15px, 1.65cqw, 24px);
+  font-weight: 850;
+}
+
+.board-row header span { color: var(--muted); font-size: clamp(12px, 1.16cqw, 17px); font-weight: 700; }
+.shop .line { position: relative; inset: auto; width: auto; height: auto; gap: max(3px, .6cqw); }
+.shop .team-line { padding-top: max(6px, .75cqw); }
+.market-shelves { display: grid; grid-template-columns: 5fr 2fr; gap: 8px; padding-top: max(6px, .75cqw); }
+.food-line { padding-inline-start: 6px; border-inline-start: 1px solid #b9a782; }
+.shop .unit { min-height: max(49px, 7.65cqw); border-radius: 6px; }
+.shop .unit .pet { font-size: clamp(26px, 4.65cqw, 77px); }
+.shop .unit .lv, .shop .stat-chip { font-size: clamp(10px, 1.12cqw, 16px); padding: 2px 3px; }
+.shop .stat-chip { min-width: 15px; }
+.shop .unit .ice .hud-pixel { width: max(12px, 1.35cqw); height: max(12px, 1.35cqw); }
+.shop .unit .gear { font-size: max(12px, 1.35cqw); }
+.formation .unit[data-i="0"] { outline: 1px dashed #ba9d67; outline-offset: -2px; }
+.shop .unit:focus-visible { outline: 3px solid #b84b27; outline-offset: 1px; }
+.shop .unit.valid .stone { outline-color: #386442; }
+.shop .unit .drop { color: #356745; }
+
+.shop .cardtip, .shop .offer-choice {
+  position: static;
+  width: auto;
+  max-width: none;
+  font-size: clamp(13px, 1.22cqw, 18px);
+}
+
+.shop .cardtip p { color: var(--muted); }
+.shop .cardtip h3 b { white-space: nowrap; }
+.shop .offer-choice .line { margin-block: 7px; }
+.shop .offer-choice .unit .pet { font-size: clamp(26px, 3.6cqw, 55px); }
+.tactic-list { display: grid; gap: 5px; margin-top: 6px; }
+.tactic {
+  min-height: 44px;
+  display: grid;
+  padding: 5px 8px;
+  border: 1px solid #a99971;
+  border-radius: 6px;
+  text-align: start;
+  background: #fff9e9;
+  color: var(--pine);
+}
+
+.tactic strong { font-size: clamp(13px, 1.23cqw, 18px); }
+.tactic span { font-size: clamp(12px, 1.07cqw, 16px); }
+.tactic[aria-pressed="true"] { background: #cde0bd; border-color: #375c40; box-shadow: inset 3px 0 #375c40; }
+.shop .shop-actions { position: static; grid-column: 1 / -1; gap: 8px; }
+.shop .shop-actions .buttonrow { gap: 7px; }
+.shop .slab, .pack-actions .slab, .combat .next-action .slab {
+  min-height: 44px;
+  border: 1px solid #514733;
+  border-radius: 8px;
+  padding: 6px 12px;
+  box-shadow: 0 2px #26362a;
+  font-size: clamp(13px, 1.35cqw, 21px);
+}
+
+.shop .shop-actions > .slab { background: var(--gold); font-weight: 900; }
+
+.battle-stage { position: absolute; inset: 0; }
+.combat .replay-button { min-height: 44px; font-size: max(12px, 1.04cqw); }
+.combat .battle-line { font-size: clamp(14px, 1.53cqw, 23px); }
+.combat .battle-line small { font-size: max(12px, .95cqw); }
+.fx-piece[hidden] { display: none; }
+
+.home .overlay { padding: 14px; }
+.home .overlay p { max-width: 48ch; font-size: clamp(14px, 1.58cqw, 24px); margin: 10px auto 16px; }
+.home .overlay .slab { min-height: 44px; padding: 6px 12px; color: var(--ink); font-size: clamp(14px, 1.8cqw, 27px); }
+.home .sublogo { font-size: clamp(11px, 1.2cqw, 18px); }
+.home .center-logo { font-size: clamp(34px, 6.3cqw, 96px); }
+.home .overlay h2 { font-size: clamp(25px, 3.5cqw, 54px); }
+.home .tool { min-width: 44px; min-height: 44px; }
+.home .tool .hud-pixel { width: max(18px, 2.53cqw); height: max(18px, 2.53cqw); }
+.under { justify-content: end; }
+.under .linklike { min-height: 44px; }
+#notice { position: relative; inset: auto; margin: 0; background: #fff1bd; color: #362b1e; font-size: max(13px, 1.25cqw); }
+#notice:not(:empty) { padding: 7px 10px; }
+.screen.home #notice, .screen.combat #notice, .screen.packview #notice { position: absolute; inset: auto 0 0; }
+
+.pack-screen h1 { margin: 0 0 8px; font-size: clamp(20px, 3cqw, 36px); }
+.pack-screen .pack-tier h3 { font-size: clamp(14px, 1.7cqw, 25px); }
+.pack-screen .pack-pets { grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); }
+.pack-screen .pack-item { min-height: 62px; font-size: max(11px, 1.04cqw); }
+.pack-screen .pack-item .pet, .pack-screen .pack-item .pixel { width: max(32px, 4.7cqw); height: max(32px, 4.7cqw); }
+.pack-actions { font-size: max(12px, 1.24cqw); }
+.dlg-btn, .dismiss button { min-height: 44px; }
+.dismiss button { width: 44px; }
+#dialog-body h2 { margin-bottom: 10px; }
+
+@media (max-width: 760px), (max-height: 540px) {
+  #app { width: 100%; max-width: 760px; }
+  .screen.shop, .screen.combat, .screen.packview, .screen.home { aspect-ratio: auto; }
+  .screen.home { min-height: max(300px, 55svh); }
+  .overlay.result { inset: 20% 6% 9%; }
+  .shop #hud, .combat #hud { padding: 8px; }
+  #hud .meters, #hud .hud-tools { flex-wrap: wrap; gap: 5px; }
+  .shop .meter { padding: 4px 5px; }
+  .shop-layout { grid-template-columns: 1fr; padding: 0 8px 10px; gap: 8px; }
+  .shop-board, .field-notes { gap: 8px; }
+  .shop .shop-actions { flex-wrap: wrap; }
+  .shop .shop-actions > .slab { flex: 1 0 auto; }
+  .market-shelves { gap: 4px; grid-template-columns: minmax(0, 5fr) minmax(0, 2fr); }
+  .food-line { padding-inline-start: 3px; }
+  .field-notes { grid-row: 3; }
+  .tactic-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tactic { padding: 5px 4px; }
+  .tactic strong, .tactic span { overflow-wrap: anywhere; }
+  .shop .shop-actions { grid-row: 2; }
+  .shop .cardtip { grid-row: 1; }
+  .packview { min-height: min(630px, 92svh); }
+  .pack-screen { padding: 10px; }
+  .pack-screen .pack-item { min-height: 57px; }
+  .pack-actions { gap: 6px; }
+  .combat > .scenery { display: none; }
+  .combat #hud { position: relative; inset: auto; justify-content: flex-end; }
+  .combat #hud > span:empty { display: none; }
+  .combat #scene { display: grid; gap: 8px; padding-bottom: 12px; }
+  .combat .replay-controls { position: static; transform: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-inline: 8px; }
+  .combat .replay-button { padding-inline: 2px; min-width: 0; }
+  .combat .replay-button b { font-size: 17px; }
+  .combat .battle-stage { position: relative; inset: auto; aspect-ratio: 16 / 9; isolation: isolate; }
+  .combat .battle-stage::before, .combat .battle-stage::after { content: ""; position: absolute; z-index: -1; inset: 0 50% 0 0; background: #82aaa2 url("art/forest-battle.png") center / cover; image-rendering: pixelated; }
+  .combat .battle-stage::after { inset: 0 0 0 50%; background: #77698a url("art/cave.png") center / cover; }
+  .combat .battle-names { font-size: max(13px, 2.13cqw); }
+  .combat .stat-chip { font-size: max(10px, 1.36cqw); }
+  .combat .unit .lv { font-size: max(9px, 1.28cqw); }
+  .combat .battle-line, .combat .next-action { position: static; margin-inline: 8px; }
+  .combat .next-action { text-align: right; }
+  .screen.combat #notice { position: static; }
+}
+
+@media (max-width: 440px) {
+  .market-shelves { grid-template-columns: 1fr; }
+  .shop .food-line { padding: 4px 0 0; border: 0; width: 40%; }
+  .shop .unit { min-height: 55px; }
+}
+
+@media (orientation: landscape) and (max-height: 540px) and (min-width: 650px) {
+  .shop-layout { grid-template-columns: minmax(0, 2.4fr) minmax(205px, 1fr); }
+  .field-notes, .shop .shop-actions { grid-row: auto; }
+  .tactic-list { grid-template-columns: 1fr; }
+}
